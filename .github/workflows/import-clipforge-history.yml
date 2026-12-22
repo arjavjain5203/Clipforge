@@ -1,0 +1,37 @@
+name: Import prepared ClipForge history
+on:
+  push:
+    paths:
+      - ".clipforge-transfer/READY"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and import the previously prepared history
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_SHA256: "10243b8adaa15b5b64536e04245c5fe3eb40bcd25a55f9da1fe0f76214bfa513"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f .clipforge-transfer/READY
+          cat .clipforge-transfer/part-*.b64 | base64 -d > /tmp/clipforge-history.xz
+          echo "${EXPECTED_SHA256}  /tmp/clipforge-history.xz" | sha256sum -c -
+          mkdir -p /tmp/clipforge-import
+          git -C /tmp/clipforge-import init -q -b main
+          xz -dc /tmp/clipforge-history.xz | git -C /tmp/clipforge-import fast-import --quiet
+          test "$(git -C /tmp/clipforge-import rev-list --count main)" -eq 15
+          test "$(git -C /tmp/clipforge-import tag -l | wc -l)" -eq 12
+          test -f /tmp/clipforge-import/src/clipforge/__init__.py || git -C /tmp/clipforge-import show main:src/clipforge/__init__.py >/dev/null
+          git -C /tmp/clipforge-import remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="$(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 -w0)"
+          git -C /tmp/clipforge-import -c http.https://github.com/.extraheader="AUTHORIZATION: basic ${auth}" push             --force-with-lease="refs/heads/main:${GITHUB_SHA}" origin main
+          git -C /tmp/clipforge-import -c http.https://github.com/.extraheader="AUTHORIZATION: basic ${auth}" push origin --tags

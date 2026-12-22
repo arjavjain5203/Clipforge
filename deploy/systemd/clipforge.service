@@ -1,0 +1,14 @@
+[Unit]
+Description=ClipForge auto-discover clip and publish service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/clipforge
+ExecStart=%h/clipforge/.venv/bin/clipforge auto --config %h/clipforge/automation.json --once
+# Secrets are loaded from the project .env by ClipForge's CLI.
+TimeoutStartSec=6h
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,83 @@
+{
+  "rights_file": "authorized_sources.json",
+  "custom_links": {
+    "enabled": true,
+    "file": "custom_video_links.json",
+    "max_lookups_per_cycle": 20,
+    "missing_heatmap": "transcript"
+  },
+  "discovery": {
+    "queries": [
+      "stand up comedy crowd work full set",
+      "stand up comedian live performance",
+      "Indian stand up comedy Hindi full set",
+      "Hinglish standup comedy funny stories",
+      "comedy podcast hilarious moments full episode",
+      "funny celebrity interview full episode",
+      "improv comedy hilarious situations",
+      "entertainment funny storytelling comedy show"
+    ],
+    "channel_ids": [],
+    "published_within_days": 180,
+    "max_results_per_query": 15,
+    "min_duration_seconds": 300,
+    "max_duration_seconds": 10800,
+    "min_views": 500,
+    "order": "relevance",
+    "license_filter": null,
+    "max_search_requests_per_cycle": 8
+  },
+  "automation": {
+    "state_db": "clipforge.sqlite3",
+    "downloads": "downloads",
+    "output": "output",
+    "max_videos_per_cycle": 1,
+    "max_heatmap_checks_per_cycle": 12,
+    "clips_per_video": 1,
+    "selection_mode": "most_replayed",
+    "missing_heatmap": "skip",
+    "min_seconds": 25,
+    "max_seconds": 60,
+    "model": "small",
+    "language": null,
+    "style": "blur",
+    "width": 720,
+    "height": 1280,
+    "retry_after_hours": 24,
+    "max_processing_attempts_per_cycle": 3
+  },
+  "publishing": {
+    "auto_publish": false,
+    "platforms": [
+      "youtube",
+      "instagram"
+    ],
+    "youtube_privacy": "private",
+    "instagram_upload_s3": true,
+    "minimum_clip_score": 40,
+    "max_clips_per_cycle": 1,
+    "retry_safe_upload_errors_after_minutes": 60,
+    "max_safe_upload_attempts": 3
+  },
+  "video_selection": {
+    "enabled": true,
+    "search_authorized_channels": true,
+    "max_source_channels": 8,
+    "min_peak_intensity": 0.5,
+    "min_peak_prominence": 0.12,
+    "minimum_source_score": 30,
+    "exclude_title_patterns": [
+      "\\b(trailer|teaser|shorts|full movie|official music video)\\b",
+      "#shorts\\b"
+    ],
+    "exclude_channel_ids": [],
+    "diversify_channels": true,
+    "channel_repeat_penalty": 12
+  },
+  "metadata": {
+    "enabled": true,
+    "provider": "gemini",
+    "on_error": "fallback",
+    "temperature": 0.7
+  }
+}

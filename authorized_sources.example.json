@@ -1,0 +1,20 @@
+{
+  "videos": {
+    "YOUR_VIDEO_ID": {
+      "permission_confirmed": false,
+      "rights_basis": "I own or have written reuse rights to this video's picture and audio.",
+      "youtube_download_with_permission": true,
+      "youtube_permission_reference": "YouTube Terms authorization or applicable exception reference",
+      "credit_name": "My Creator Name"
+    }
+  },
+  "channels": {
+    "UC_YOUR_OWN_OR_LICENSED_CHANNEL": {
+      "permission_confirmed": false,
+      "rights_basis": "I have standing permission to reuse this channel's video and audio content.",
+      "youtube_download_with_permission": true,
+      "youtube_permission_reference": "YouTube Terms authorization or applicable exception reference",
+      "credit_name": "My Channel Name"
+    }
+  }
+}
